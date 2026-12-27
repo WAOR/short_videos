@@ -7,8 +7,6 @@ on:
       - main
     paths:
       - 'api/douyin-cloudflare workers/workers.js'
-      - 'custom-worker/**'
-      - '.github/workflows/deploy-worker.yml'
 
 permissions:
   contents: read
@@ -25,4 +23,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy "custom-worker/index.js" --name douyin-parser --compatibility-date 2024-01-01
+          command: deploy "api/douyin-cloudflare workers/workers.js" --name douyin-parser --compatibility-date 2024-01-01
